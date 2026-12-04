@@ -13,9 +13,9 @@ para girar con precisión.
 
 ## Videos
 
-- [Prueba 1](img/v1rob.mp4)
-- [Prueba 2](img/v2rob.mp4)
-- [Prueba 3](img/v3rob.mp4)
+- [Prueba 1](https://github.com/camilarosas6/proyectoFinalWicho/raw/main/img/v1rob.mp4)
+- [Prueba 2](https://github.com/camilarosas6/proyectoFinalWicho/raw/main/img/v2rob.mp4)
+- [Prueba 3](https://github.com/camilarosas6/proyectoFinalWicho/raw/main/img/v3rob.mp4)
 
 ## Hardware y conexiones
 
@@ -60,7 +60,7 @@ para girar con precisión.
 
 ## Estructura del código
 
-Todo el código está en [`MicromouseBotones_FINAL/`](MicromouseBotones_FINAL):
+Todo el código está en [`Micromouse_Botones_WIN/`](Micromouse_Botones_WIN):
 
 | Archivo | Descripción |
 |---|---|
@@ -78,19 +78,19 @@ Todo el código está en [`MicromouseBotones_FINAL/`](MicromouseBotones_FINAL):
 
 1. Instala VS Code y la extensión **Raspberry Pi Pico**.
 2. Desde la extensión, instala el Pico SDK 2.3.1, el toolchain 13_2_Rel1 y picotool 2.3.1.
-3. Abre la carpeta `MicromouseBotones_FINAL` y compila con **Ctrl+Shift+B** (tarea *Compile Project*).
+3. Abre la carpeta `Micromouse_Botones_WIN` y compila con **Ctrl+Shift+B** (tarea *Compile Project*).
 4. Conecta la Pico por USB con **BOOTSEL** presionado y copia
    `build/SE1_EQ3_EQ4_PROYECTO_FINAL.uf2` a la unidad que aparece.
 
 Para más detalles de Windows, consulta
-[`README_WINDOWS.txt`](MicromouseBotones_FINAL/README_WINDOWS.txt).
+[`README_WINDOWS.txt`](Micromouse_Botones_WIN/README_WINDOWS.txt).
 
 ### Línea de comandos
 
 Con `PICO_SDK_PATH` configurado:
 
 ```bash
-cd MicromouseBotones_FINAL
+cd Micromouse_Botones_WIN
 cmake -S . -B build -DPICO_BOARD=pico2_w
 cmake --build build
 ```
