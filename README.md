@@ -21,8 +21,7 @@ para girar con precisión.
 
 | Componente | Señal | GPIO |
 |---|---|---|
-| Botón de inicio (a GND, pull-up interno) | — | GP21 |
-| Botón de paro (a GND, pull-up interno) | — | GP22 |
+| Botón de inicio/paro (a GND, pull-up interno) | — | GP22 |
 | Puente H – motor A | PWM / IN1 / IN2 | GP14 / GP16 / GP17 |
 | Puente H – motor B | PWM / IN1 / IN2 | GP15 / GP18 / GP19 |
 | Puente H | STBY (habilita motores) | GP20 |
@@ -37,8 +36,9 @@ para girar con precisión.
 
 1. **Arranque:** al encender, el giroscopio se calibra durante ~5 s. El robot debe estar **quieto**.
    Si el MPU6050 no responde, los giros se hacen midiendo los encoders.
-2. **Inicio:** el robot espera una pulsación nueva del botón de inicio (GP21). Mientras está en reposo,
-   STBY se mantiene en bajo y los motores quedan deshabilitados.
+2. **Inicio:** un solo botón (GP22) sirve para iniciar y parar. Con el robot detenido, al **presionar y
+   soltar** el botón arranca. Mientras está en reposo, STBY se mantiene en bajo y los motores quedan
+   deshabilitados.
 3. **Ciclo de navegación:** lee las paredes con los tres sensores IR (con filtro de estabilidad) y decide:
 
    | Paredes detectadas | Acción |
@@ -54,13 +54,13 @@ para girar con precisión.
 4. **Giros:** se controlan con el ángulo del giroscopio. El robot frena un poco antes de llegar para
    compensar la inercia y, si se queda corto, da un segundo impulso.
 5. **Seguridad:**
-   - El botón de paro (GP22) tiene prioridad en cualquier momento.
+   - Mientras el robot está en marcha, presionar el botón (GP22) lo detiene de inmediato.
    - Cada avance y cada giro tienen un tiempo límite.
    - Si el robot falla 3 avances seguidos (por ejemplo, una rueda atorada), se detiene.
 
 ## Estructura del código
 
-Todo el código está en [`Micromouse_Botones_WIN/`](Micromouse_Botones_WIN):
+Todo el código está en [`Micromouse_Botones_Final/`](Micromouse_Botones_Final):
 
 | Archivo | Descripción |
 |---|---|
@@ -78,19 +78,19 @@ Todo el código está en [`Micromouse_Botones_WIN/`](Micromouse_Botones_WIN):
 
 1. Instala VS Code y la extensión **Raspberry Pi Pico**.
 2. Desde la extensión, instala el Pico SDK 2.3.1, el toolchain 13_2_Rel1 y picotool 2.3.1.
-3. Abre la carpeta `Micromouse_Botones_WIN` y compila con **Ctrl+Shift+B** (tarea *Compile Project*).
+3. Abre la carpeta `Micromouse_Botones_Final` y compila con **Ctrl+Shift+B** (tarea *Compile Project*).
 4. Conecta la Pico por USB con **BOOTSEL** presionado y copia
    `build/SE1_EQ3_EQ4_PROYECTO_FINAL.uf2` a la unidad que aparece.
 
 Para más detalles de Windows, consulta
-[`README_WINDOWS.txt`](Micromouse_Botones_WIN/README_WINDOWS.txt).
+[`README_WINDOWS.txt`](Micromouse_Botones_Final/README_WINDOWS.txt).
 
 ### Línea de comandos
 
 Con `PICO_SDK_PATH` configurado:
 
 ```bash
-cd Micromouse_Botones_WIN
+cd Micromouse_Botones_Final
 cmake -S . -B build -DPICO_BOARD=pico2_w
 cmake --build build
 ```
